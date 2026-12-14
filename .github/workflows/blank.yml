@@ -8,6 +8,9 @@ on:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
 
     steps:
@@ -20,4 +23,4 @@ jobs:
       env:
         WAKATIMETOKEN : ${{ secrets.WAKATIMETOKEN }}
         DISCORDTOKEN  : ${{ secrets.DISCORDTOKEN }}
-        GITHUBTOKEN   : ${{ secrets.GITHUBTOKEN }}
+        GITHUBTOKEN   : ${{ github.token }}
